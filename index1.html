@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaCalc | Professional Scientific Calculator</title>
+    <meta name="description" content="A modern scientific calculator with history, keyboard support, and dark/light themes">
+    <link rel="stylesheet" href="style1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar: History Panel -->
+        <aside class="history-panel">
+            <div class="history-header">
+                <h3>History</h3>
+                <button id="clear-history" class="icon-btn" title="Clear History">🗑️</button>
+            </div>
+            <div id="history-list" class="history-list">
+                <div class="history-empty">No calculations yet</div>
+            </div>
+        </aside>
+
+        <!-- Main Calculator -->
+        <main class="calculator-wrapper">
+            <div class="calculator">
+                <!-- Header with Controls -->
+                <div class="calculator-header">
+                    <div class="mode-toggles">
+                        <button id="scientific-toggle" class="toggle-btn active">Standard</button>
+                        <button id="angle-toggle" class="toggle-btn">DEG</button>
+                    </div>
+                    <button id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
+                </div>
+
+                <!-- Display Section -->
+                <div class="display-container">
+                    <input type="text" id="result" class="display-main" readonly value="0" placeholder="0">
+                    <div id="preview" class="display-preview"></div>
+                </div>
+
+                <!-- Scientific Buttons (Hidden by default) -->
+                <div id="scientific-pad" class="button-grid scientific">
+                    <button class="btn sci" data-action="function" data-value="sin">sin</button>
+                    <button class="btn sci" data-action="function" data-value="cos">cos</button>
+                    <button class="btn sci" data-action="function" data-value="tan">tan</button>
+                    <button class="btn sci" data-action="function" data-value="log">log</button>
+                    <button class="btn sci" data-action="function" data-value="ln">ln</button>
+                    <button class="btn sci" data-action="function" data-value="sqrt">√</button>
+                    <button class="btn sci" data-action="constant" data-value="π">π</button>
+                    <button class="btn sci" data-action="constant" data-value="e">e</button>
+                    <button class="btn sci" data-value="^">x^y</button>
+                    <button class="btn sci" data-value="(">(</button>
+                    <button class="btn sci" data-value=")">)</button>
+                    <button class="btn sci" data-value="!">n!</button>
+                </div>
+
+                <!-- Standard Buttons -->
+                <div class="button-grid standard">
+                    <button class="btn utility" data-action="clear" data-value="C">C</button>
+                    <button class="btn utility" data-action="delete" data-value="DEL">⌫</button>
+                    <button class="btn operator" data-value="%">%</button>
+                    <button class="btn operator" data-value="/">÷</button>
+
+                    <button class="btn number" data-value="7">7</button>
+                    <button class="btn number" data-value="8">8</button>
+                    <button class="btn number" data-value="9">9</button>
+                    <button class="btn operator" data-value="*">×</button>
+
+                    <button class="btn number" data-value="4">4</button>
+                    <button class="btn number" data-value="5">5</button>
+                    <button class="btn number" data-value="6">6</button>
+                    <button class="btn operator" data-value="-">−</button>
+
+                    <button class="btn number" data-value="1">1</button>
+                    <button class="btn number" data-value="2">2</button>
+                    <button class="btn number" data-value="3">3</button>
+                    <button class="btn operator" data-value="+">+</button>
+
+                    <button class="btn number zero" data-value="0">0</button>
+                    <button class="btn number" data-value=".">.</button>
+                    <button class="btn equal" data-action="calculate" data-value="=">=</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Keyboard shortcuts hint -->
+    <div class="keyboard-hint">
+        <span>Press <kbd>?</kbd> for keyboard shortcuts</span>
+    </div>
+
+    <script src="script1.js"></script>
+</body>
+
+</html>
